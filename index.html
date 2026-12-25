@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ilegend Games — Instant Browser Arcade Games</title>
+  <meta name="description" content="Original instant-play HTML5 arcade games by ilegend Games. Fast, funny, zero-download browser games for desktop and mobile.">
+  <meta property="og:title" content="ilegend Games — Instant Browser Arcade Games">
+  <meta property="og:description" content="Play 9 to Slice, Bigger Fish to Fry, and Does It Bite? instantly in your browser—no downloads, works on desktop and mobile.">
+  <meta property="og:image" content="img/9-to-slice.jpg">
+  <style>
+    :root {
+      --bg: #131126;
+      --surface: #1d1a38;
+      --card: #fffdf6;
+      --ink: #1b1830;
+      --muted: #b9b2d8;
+      --accent: #ffd21f;
+      --cyan: #19c8ff;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 18% 0%, #272154 0%, var(--bg) 56%);
+      color: #fffdf6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 42px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #ff7a18);
+      color: var(--ink); font-weight: 900; font-size: 22px;
+      display: grid; place-items: center; box-shadow: 0 6px 20px rgba(255,210,31,.28);
+    }
+    .brand h1 { font-size: 24px; letter-spacing: -.02em; line-height: 1.1; }
+    .brand span { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+    nav { display: flex; gap: 18px; align-items: center; font-size: 14px; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    nav a:hover { color: var(--accent); }
+    .hero { margin-bottom: 36px; max-width: 720px; }
+    .hero h2 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.12; letter-spacing: -.03em; margin-bottom: 12px; }
+    .hero p { color: var(--muted); font-size: 17px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .badge {
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+      padding: 5px 12px; border-radius: 999px; font-size: 13px; color: #ece8ff;
+    }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--card); color: var(--ink); border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 18px 40px rgba(0,0,0,.32);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(0,0,0,.44); }
+    .thumb { position: relative; display: block; aspect-ratio: 16/9; background: #262247; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tag {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(27,24,48,.88); color: var(--accent);
+      font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 8px;
+    }
+    .body { padding: 18px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+    .body h3 { font-size: 21px; line-height: 1.2; margin-bottom: 6px; }
+    .body p { font-size: 14.5px; color: #474363; margin-bottom: 14px; flex: 1; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .meta span {
+      font-size: 12px; font-weight: 700; color: #393457;
+      background: #efeaff; padding: 3px 9px; border-radius: 6px;
+    }
+    .play {
+      display: block; text-align: center; text-decoration: none;
+      background: var(--accent); color: var(--ink); font-weight: 900; font-size: 15px;
+      border: 3px solid var(--ink); border-radius: 12px; padding: 11px 14px;
+      transition: background .15s ease;
+    }
+    .play:hover { background: #ffe055; }
+    footer {
+      margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 14px; color: var(--muted);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; max-width: 520px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <div class="logo">iL</div>
+        <div>
+          <h1>ilegend Games</h1>
+          <span>Original HTML5 Arcade Studio</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#games">Games</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:ding7015869@gmail.com">Contact / Publishing</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h2>Tiny footprints. Big laughs. Play instantly in any browser.</h2>
+      <p>Every ilegend Games title is built from scratch in lightweight WebGL (&lt;750 KB) for instant loading on desktop and mobile—zero downloads, full mouse, keyboard, and touch support.</p>
+      <div class="badges">
+        <span class="badge">Instant Load (&lt;750 KB)</span>
+        <span class="badge">Desktop &amp; Mobile Ready</span>
+        <span class="badge">Portrait &amp; Landscape</span>
+        <span class="badge">100% Original IP</span>
+      </div>
+    </section>
+
+    <main id="games" class="grid">
+      <article class="card">
+        <a class="thumb" href="9-to-slice/">
+          <img src="img/9-to-slice.jpg" alt="9 to Slice cover art">
+          <span class="tag">Action · Roguelike</span>
+        </a>
+        <div class="body">
+          <h3>9 to Slice</h3>
+          <p>The office has gone feral. Grab an oversized paper cutter and dash-slice your way through 5 floors of rogue printers, endless meetings, and the Big Boss.</p>
+          <div class="meta"><span>5 Bosses</span><span>7 Evolving Tools</span><span>695 KB</span></div>
+          <a class="play" href="9-to-slice/">Play 9 to Slice</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="bigger-fish-to-fry/">
+          <img src="img/bigger-fish-to-fry.jpg" alt="Bigger Fish to Fry cover art">
+          <span class="tag">Arcade · Fishing</span>
+        </a>
+        <div class="body">
+          <h3>Bigger Fish to Fry</h3>
+          <p>Every fish you hook becomes live bait for a bigger predator. Chain your way down 5 wild waters and whack giant sea monsters with Granny's cast-iron skillet.</p>
+          <div class="meta"><span>25 Species</span><span>5 Sea Bosses</span><span>643 KB</span></div>
+          <a class="play" href="bigger-fish-to-fry/">Play Bigger Fish to Fry</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="does-it-bite/">
+          <img src="img/does-it-bite.jpg" alt="Does It Bite? cover art">
+          <span class="tag">Casual · Defense</span>
+        </a>
+        <div class="body">
+          <h3>Does It Bite?</h3>
+          <p>Run a monster pawnshop! Poke, UV-scan, weigh, and shake weird antiques by day—bonk hungry mimics, then defend your cash register with shelf relics at night.</p>
+          <div class="meta"><span>Day &amp; Night Loop</span><span>14 Relic Weapons</span><span>731 KB</span></div>
+          <a class="play" href="does-it-bite/">Play Does It Bite?</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div>© 2026 ilegend Games. All rights reserved.</div>
+      <div>Business &amp; Web Portal Inquiries: <a href="mailto:ding7015869@gmail.com">ding7015869@gmail.com</a> · <a href="privacy.html">Privacy Policy</a></div>
+    </footer>
+  </div>
+</body>
+</html>
